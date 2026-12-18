@@ -6,6 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>わらしべ走者</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="わらしべ走者">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 html,body{
@@ -3754,6 +3759,12 @@ document.addEventListener('click',e=>{
 });
 
 requestAnimationFrame(loop);
+</script>
+<script>
+  // アプリ化（PWA）：ホーム画面アイコン・オフライン用。ゲーム本体には関係しない。
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
 </script>
 </body>
 </html>
